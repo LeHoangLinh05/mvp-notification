@@ -1,5 +1,5 @@
 import random
-import pickle
+import json
 from sqlalchemy.ext.asyncio import AsyncSession
 from fastapi import HTTPException
 from app.repositories.notification_repository import NotificationRepository, OTPRepository
@@ -33,7 +33,7 @@ class NotificationService:
 
     async def import_config(self, raw_bytes: bytes) -> dict:
         try:
-            config = pickle.loads(raw_bytes)  # noqa: S301
+            config = json.loads(raw_bytes)
             return {"imported": str(config)}
         except Exception as e:
             raise HTTPException(400, str(e))
